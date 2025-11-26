@@ -298,35 +298,34 @@ export default {
 .auth-btn {
   width: 100%;
   padding: 16px 20px;
-  background: var(--color-dark-blue);
-  color: rgb(104, 114, 132);
+  background: #0E58C7; /* Login theme color */
+  color: white;
   border: none;
   border-radius: 8px;
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
   margin-top: 25px;
-  transition: all 0.3s ease;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(7, 9, 13, 0.651);
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 56px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 4px 15px rgba(7, 9, 13, 0.65);
+  transition: all 0.3s ease;
 }
 
 .auth-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(10, 61, 145, 0.4);
-  background: #122443;
+  background: #122443; /* darker on hover */
 }
 
 .auth-btn:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 2px 10px rgba(10, 61, 145, 0.3);
-  background: #092B68;
+  background: #092B68; /* active press */
 }
 
 .auth-btn:disabled {
@@ -338,17 +337,28 @@ export default {
   opacity: 0.7;
 }
 
-.auth-link {
-  color: var(--color-primary-blue);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s ease;
+/* Loading spinner */
+.btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-.auth-link:hover {
-  color: var(--color-light-blue);
-  text-decoration: underline;
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
 }
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 
 .registration-link-text {
     font-size: 0.95rem;
